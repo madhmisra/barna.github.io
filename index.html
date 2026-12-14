@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundboard</title>
+<style>
+  :root {
+    --bg: #f2f2ef;
+    --square: #2b3a67;
+    --square-active: #e8a33d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14161c; --square: #3b4a7d; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); }
+  body { min-height: 100vh; display: flex; justify-content: center; padding: 24px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    width: min(100%, 560px);
+    align-content: start;
+  }
+  .square {
+    aspect-ratio: 1 / 1;
+    background: var(--square);
+    border: 0;
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform .08s ease, background .08s ease;
+  }
+  .square:hover { filter: brightness(1.15); }
+  .square:focus-visible { outline: 3px solid var(--square-active); outline-offset: 2px; }
+  .square.playing { background: var(--square-active); transform: scale(.94); }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+
+<script>
+  // ---------------------------------------------------------------
+  // PUT YOUR MP3 FILES HERE: one path per square (36 slots).
+  // Leave a slot as "" for no sound. Files are relative to this HTML file.
+  // ---------------------------------------------------------------
+  const sounds = [
+    "sounds/1.mp3", "sounds/2.mp3", "sounds/3.mp3", "sounds/4.mp3", "sounds/5.mp3",
+    "sounds/6.mp3", "sounds/7.mp3", "sounds/8.mp3", "sounds/9.mp3", "sounds/10.mp3",
+    "sounds/11.mp3", "sounds/12.mp3", "sounds/13.mp3", "sounds/14.mp3", "sounds/15.mp3",
+    "sounds/16.mp3", "sounds/17.mp3", "sounds/18.mp3", "sounds/19.mp3", "sounds/20.mp3",
+    "sounds/21.mp3", "sounds/22.mp3", "sounds/23.mp3", "sounds/24.mp3", "sounds/25.mp3",
+    "sounds/26.mp3", "sounds/27.mp3", "sounds/28.mp3", "sounds/29.mp3", "sounds/30.mp3",
+    "sounds/31.mp3", "sounds/32.mp3", "sounds/33.mp3", "sounds/34.mp3", "sounds/35.mp3",
+    "sounds/36.mp3"
+  ];
+
+  const grid = document.getElementById("grid");
+
+  sounds.forEach((src, i) => {
+    const btn = document.createElement("button");
+    btn.className = "square";
+    btn.setAttribute("aria-label", "Sound " + (i + 1));
+    btn.style.backgroundImage = "url(img/" + (i+1)+ ".jpg)";
+    const audio = src ? new Audio(src) : null;
+    if (audio) audio.preload = "auto";
+
+    btn.addEventListener("click", () => {
+      if (!audio) return;
+      audio.currentTime = 0;
+      audio.play().catch(err => console.warn("Could not play " + src, err));
+      btn.classList.add("playing");
+    });
+    if (audio) {
+      audio.addEventListener("ended", () => btn.classList.remove("playing"));
+      audio.addEventListener("pause", () => btn.classList.remove("playing"));
+    }
+
+    grid.appendChild(btn);
+  });
+</script>
+</body>
+</html>
