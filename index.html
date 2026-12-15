@@ -27,10 +27,15 @@
   .square {
     aspect-ratio: 1 / 1;
     background: var(--square);
+    background-size: 50% auto;
+    background-repeat: no-repeat;
+    background-position: center;
     border: 0;
     border-radius: 0;
     cursor: pointer;
     transition: transform .08s ease, background .08s ease;
+    font-size: xx-large;
+    Color: green;
   }
   .square:hover { filter: brightness(1.15); }
   .square:focus-visible { outline: 3px solid var(--square-active); outline-offset: 2px; }
@@ -55,14 +60,15 @@
     "sounds/31.mp3", "sounds/32.mp3", "sounds/33.mp3", "sounds/34.mp3", "sounds/35.mp3",
     "sounds/36.mp3"
   ];
-
+  const nep = ["क","ख","ग","घ","ङ","च","छ","ज","झ","ञ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह","क्ष","त्र","ज्ञ"]
   const grid = document.getElementById("grid");
 
   sounds.forEach((src, i) => {
     const btn = document.createElement("button");
     btn.className = "square";
     btn.setAttribute("aria-label", "Sound " + (i + 1));
-    btn.style.backgroundImage = "url(img/" + (i+1)+ ".jpg)";
+    //btn.style.backgroundImage = "url(img/" + (i+1)+ ".jpg)";
+    btn.innerText = nep[i];
     const audio = src ? new Audio(src) : null;
     if (audio) audio.preload = "auto";
 
